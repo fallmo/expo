@@ -31,6 +31,13 @@ interface ViewNode {
 
 async function dumpViewHierarchy(platform: 'ios' | 'android'): Promise<ViewNode> {
   const startTime = Date.now();
+  await spawnAsync('maestro', [`--platform=${platform}`, 'hierarchy'], {
+    stdio: 'inherit',
+    env: {
+      ...process.env,
+      ...MAESTRO_ENV_VARS,
+    },
+  });
   const result = await spawnAsync('maestro', [`--platform=${platform}`, 'hierarchy'], {
     stdio: 'pipe',
     env: {
