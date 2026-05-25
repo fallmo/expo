@@ -435,8 +435,9 @@ jobs:
           author_name: Test Suite e2e (Android)
 
   android-test-e2e:
-    needs: [android-build, detect-platform-changes]
-    if: needs.detect-platform-changes.outputs.should_test_android == 'true'
+    # needs: [android-build, detect-platform-changes]
+    needs: [android-build]
+    # if: needs.detect-platform-changes.outputs.should_test_android == 'true'
     runs-on: ubuntu-24.04
     strategy:
       matrix:
